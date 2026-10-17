@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/BaseStyle.css";
+---
+
+<BaseLayout title="404!!!!11!">
+  <div id="page">
+    <Header />
+    <style>
+        body{
+            background-color: blue;
+            background-image: none;
+        }
+
+        h1{
+            font-size: 150px;
+        }
+    </style>
+
+    <div id="content">
+      <div class="mainText">
+        <h1>:( Website has exploded.</h1>
+        <p>Error 404...</p>
+      </div>
+    </div>
+
+    <Footer />
+  </div>
+</BaseLayout>
