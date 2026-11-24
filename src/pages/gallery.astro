@@ -64,6 +64,21 @@ const groups = {
   ]
 };
 
+// Ask Cloudinary for resized, auto-compressed versions instead of the originals.
+// f_auto picks WebP/AVIF when the browser supports it; q_auto picks the quality level.
+const cloudinary = (src: string, transform: string) =>
+  src.replace("/image/upload/", `/image/upload/${transform}/`);
+
+for (const items of Object.values(groups)) {
+  for (const item of items as { src: string; thumb?: string; full?: string }[]) {
+    item.thumb = cloudinary(item.src, "c_fill,w_228,h_160,g_auto,f_auto,q_auto");
+    item.full = cloudinary(item.src, "c_limit,w_1920,h_1920,f_auto,q_auto");
+  }
+}
+
+// Thumbnails are tiny (~6 KB each), so the loading screen fetches all of them up front.
+const thumbnails = Object.values(groups).flat().map((item: any) => item.thumb);
+
 const folderData = {
   team24: {
     title: "Team 24124",
@@ -102,7 +117,7 @@ const folderData = {
 };
 ---
 
-<BaseLayout title="The Gallery ꒰১ ໒꒱">
+<BaseLayout title="The Gallery ꒰১ ໒꒱" preload={thumbnails}>
   <div id="page">
     <Header />
     <div id="content">
@@ -212,6 +227,11 @@ const folderData = {
   let currentImages = [];
   let currentIndex = 0;
 
+  function preload(src) {
+    const img = new Image();
+    img.src = src;
+  }
+
   document.querySelectorAll(".folder-wrapper").forEach((folder) => {
 
     folder.addEventListener("click", (event) => {
@@ -255,8 +275,11 @@ const folderData = {
         );
         const image = document.createElement("img");
 
-        image.src = item.src;
+        image.src = item.thumb;
         image.alt = item.alt;
+        image.width = 114;
+        image.height = 80;
+        image.decoding = "async";
 
         const title = document.createElement("span");
 
@@ -307,10 +330,15 @@ const folderData = {
 
     const item = currentImages[currentIndex];
 
-    viewerImage.src = item.src;
+    viewerImage.src = item.full;
     viewerImage.alt = item.alt;
 
     viewer.style.display = "flex";
+
+    // Load the next and previous images now so arrow-key navigation is instant.
+    const n = currentImages.length;
+    preload(currentImages[(currentIndex + 1) % n].full);
+    preload(currentImages[(currentIndex - 1 + n) % n].full);
   }
 
 

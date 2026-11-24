@@ -14,7 +14,7 @@ body {
   overflow-x: hidden;
   scrollbar-width: none;
 
-  background: url("/images/bg.png") center/cover fixed no-repeat;
+  background: url("/images/bg.webp") center/cover fixed no-repeat;
 }
 
 body::-webkit-scrollbar {

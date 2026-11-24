@@ -1,0 +1,161 @@
+---
+// Full-page loading overlay. Waits for every <img> on the page, the shared
+// background/UI images, and any extra URLs passed in `preload`, then fades out.
+interface Props {
+  preload?: string[];
+}
+const { preload = [] } = Astro.props;
+
+const alwaysPreload = ["/images/bg.webp", "/images/ui/prompt-header.png"];
+const extraUrls = [...alwaysPreload, ...preload];
+---
+
+<div id="loading-screen" role="status" aria-live="polite">
+  <div class="loading-window">
+    <div class="loading-header">
+      <span class="loading-dot"></span>
+      <span class="loading-title">loading…</span>
+    </div>
+    <div class="loading-body">
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+      <span id="loading-text">0%</span>
+    </div>
+  </div>
+</div>
+
+<noscript><style>#loading-screen { display: none !important; }</style></noscript>
+
+<script define:vars={{ extraUrls }}>
+  const screen = document.getElementById("loading-screen");
+  const fill = document.getElementById("loading-fill");
+  const text = document.getElementById("loading-text");
+
+  let urls = [];
+  let done = 0;
+  let finished = false;
+
+  function update() {
+    const pct = urls.length ? Math.round((done / urls.length) * 100) : 100;
+    fill.style.width = pct + "%";
+    text.textContent = pct + "%";
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    fill.style.width = "100%";
+    text.textContent = "100%";
+    screen.classList.add("loading-done");
+    screen.addEventListener("transitionend", () => screen.remove(), { once: true });
+  }
+
+  function start() {
+    // The overlay sits at the top of <body>, so wait until the rest of the
+    // page has been parsed before collecting its <img> tags.
+    const pageImages = Array.from(document.images)
+      .map((img) => img.getAttribute("src") && img.src)
+      .filter((src) => src && !src.startsWith("data:"));
+
+    urls = [...new Set([...extraUrls, ...pageImages])];
+
+    urls.forEach((src) => {
+      const img = new Image();
+      img.onload = img.onerror = () => {
+        done++;
+        update();
+        if (done >= urls.length) finish();
+      };
+      img.src = src;
+    });
+
+    update();
+    if (!urls.length) finish();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+
+  setTimeout(finish, 8000);
+</script>
+
+<style is:global>
+  #loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #75cbe2;
+    transition: opacity 0.4s ease;
+  }
+
+  #loading-screen.loading-done {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loading-window {
+    width: min(320px, 80vw);
+    font-family: Tahoma, sans-serif;
+    filter: drop-shadow(2px 2px 4px #000);
+  }
+
+  .loading-header {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    background: #dcdcdc;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+
+  .loading-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e00000;
+  }
+
+  .loading-title {
+    color: #6b6b6b;
+    font-size: 12px;
+  }
+
+  .loading-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    background: #f1f2f2;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+
+  .loading-bar {
+    flex: 1;
+    height: 12px;
+    background: #d4d4d4;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  #loading-fill {
+    width: 0;
+    height: 100%;
+    background: #95cc3a;
+    transition: width 0.2s ease;
+  }
+
+  #loading-text {
+    min-width: 36px;
+    text-align: right;
+    color: #333;
+    font-size: 11px;
+  }
+</style>
