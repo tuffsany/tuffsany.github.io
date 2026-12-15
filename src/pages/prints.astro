@@ -1,0 +1,259 @@
+
+---
+import WindowPrompt from "../components/WindowPrompt.astro";
+
+const printable = [
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146879/IMG_8998-2_tjrphm.jpg", alt: "Porsche 911 Carrera S" },
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146853/IMG_9747_shdnrc.jpg", alt: "Ferrari F40" },
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146854/IMG_9046_q44eti.jpg", alt: "Nissan GT-R R33" },
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789591011/IMG_9521_tsny5r.jpg", alt: "Koenigsegg Jesko Attack" },
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385638/IMG_9563_nynbj5.jpg", alt: "Audi R8" },
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482931/robotics-5_effby9.jpg", alt: "Team 22029, Provincial Championships" },
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482934/robotics24-3_rgr127.jpg", alt: "Team 24124, Provincial Championships 2025" },
+  { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789591010/IMG_9511_gakpui.jpg", alt: "Team 24124, Kdays '26" },
+];
+
+const cloudinary = (src: string, transform: string) =>
+  src.replace("/image/upload/", `/image/upload/${transform}/`);
+
+const photos = printable.map((p) => ({
+  ...p,
+  id: p.src.split("/").pop()!.replace(/\.\w+$/, ""),
+  thumb: cloudinary(p.src, "c_fill,w_228,h_160,g_auto,f_auto,q_auto"),
+}));
+
+const accountUrl = import.meta.env.BASE_URL.replace(/\/$/, "") + "/account";
+---
+
+<section id="prints" class="snap-section">
+  <div class="intro">
+    <div class="mainText">
+      <h1>Print Shop</h1>
+      <p>Pick the photos you’d like, then send me a request.</p>
+    </div>
+  </div>
+
+  <button id="reopen-windows" type="button" class="shop-btn shop-fixed-btn">
+    Reopen windows
+  </button>
+
+  <WindowPrompt title="Choose photos" startTop={12} startLeft={8}>
+    <div class="shop-grid">
+      {
+        photos.map((p) => (
+          <button
+            type="button"
+            class="shop-thumb"
+            aria-pressed="false"
+            data-id={p.id}
+            data-alt={p.alt}
+            data-src={p.src}
+          >
+            <img src={p.thumb} alt={p.alt} width="114" height="80" decoding="async" />
+            <span class="shop-thumb-title">{p.alt}</span>
+          </button>
+        ))
+      }
+    </div>
+  </WindowPrompt>
+
+  <WindowPrompt title="Request a print" startTop={20} startLeft={52}>
+    <div class="shop-panel shop-narrow">
+      <div id="print-signed-out" hidden>
+            <p>Sign in with Google to send a request.</p>
+            <p>You’ll be able to check its status and message me afterwards.</p>
+            <button id="print-signin" type="button" class="shop-btn">
+              Sign in with Google
+            </button>
+          </div>
+
+          <form id="request-form" class="shop-form" hidden>
+            <p id="print-who"></p>
+
+            <label>
+              Name
+              <input name="name" required maxlength="100" />
+            </label>
+
+            <label>
+              Notes
+              <textarea
+                name="notes"
+                rows="4"
+                maxlength="1000"
+                placeholder="Size, quantity, anything else?"
+              ></textarea>
+            </label>
+
+            <p id="print-count">0 photos selected</p>
+
+            <button type="submit" class="shop-btn" id="print-submit">
+              Send request
+            </button>
+
+            <p id="print-status" role="status"></p>
+
+            <p>
+              <a href={accountUrl}>My orders</a> ·
+              <button id="print-signout" type="button" class="shop-link">
+                Sign out
+              </button>
+            </p>
+          </form>
+    </div>
+  </WindowPrompt>
+</section>
+
+<script>
+  import { supabase } from "../lib/supabase";
+
+  const containers = document.querySelectorAll<HTMLElement>(".shop-window");
+
+  function openWindows() {
+    containers.forEach((c) => {
+      c.style.display = "block";
+      const prompt = c.querySelector<HTMLElement>(".prompt");
+      if (prompt) prompt.style.display = "block";
+    });
+  }
+
+  containers.forEach((c) => {
+    const prompt = c.querySelector<HTMLElement>(".prompt");
+
+    c.querySelector(".prompt-close")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (prompt) prompt.style.display = "none";
+      c.style.display = "none";
+    });
+  });
+
+  document.getElementById("reopen-windows")!.addEventListener("click", openWindows);
+  openWindows();
+
+  type Pick = { id: string; alt: string; src: string };
+
+  const selected = new Map<string, Pick>();
+  const countEl = document.getElementById("print-count")!;
+  const statusEl = document.getElementById("print-status")!;
+  const thumbs = document.querySelectorAll<HTMLButtonElement>(".shop-thumb");
+
+  const updateCount = () => {
+    const n = selected.size;
+    countEl.textContent = `${n} photo${n === 1 ? "" : "s"} selected`;
+  };
+
+  function toggle(btn: HTMLButtonElement) {
+    const id = btn.dataset.id!;
+
+    if (selected.has(id)) {
+      selected.delete(id);
+    } else {
+      selected.set(id, {
+        id,
+        alt: btn.dataset.alt!,
+        src: btn.dataset.src!
+      });
+    }
+
+    btn.setAttribute("aria-pressed", String(selected.has(id)));
+    updateCount();
+  }
+
+  thumbs.forEach((btn) => btn.addEventListener("click", () => toggle(btn)));
+
+  try {
+    const saved: string[] = JSON.parse(
+      sessionStorage.getItem("print-selection") ?? "[]"
+    );
+
+    thumbs.forEach((btn) => {
+      if (saved.includes(btn.dataset.id!)) toggle(btn);
+    });
+
+    sessionStorage.removeItem("print-selection");
+  } catch {}
+
+  const signedOut = document.getElementById("print-signed-out")!;
+  const form = document.getElementById("request-form") as HTMLFormElement;
+  const who = document.getElementById("print-who")!;
+  const nameInput = form.elements.namedItem("name") as HTMLInputElement;
+
+  async function refreshAuth() {
+    const {
+      data: { session }
+    } = await supabase.auth.getSession();
+
+    signedOut.hidden = !!session;
+    form.hidden = !session;
+
+    if (session) {
+      who.textContent = `Signed in as ${session.user.email}`;
+
+      if (!nameInput.value) {
+        nameInput.value = session.user.user_metadata?.full_name ?? "";
+      }
+    }
+  }
+
+  document.getElementById("print-signin")!.addEventListener("click", () => {
+    try {
+      sessionStorage.setItem(
+        "print-selection",
+        JSON.stringify([...selected.keys()])
+      );
+    } catch {}
+
+    supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + location.pathname }
+    });
+  });
+
+  document.getElementById("print-signout")!.addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    await refreshAuth();
+  });
+
+  supabase.auth.onAuthStateChange(() => refreshAuth());
+  refreshAuth();
+
+  const submitBtn = document.getElementById("print-submit") as HTMLButtonElement;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (selected.size === 0) {
+      statusEl.textContent = "Please select at least one photo.";
+      return;
+    }
+
+    const data = new FormData(form);
+
+    submitBtn.disabled = true;
+    statusEl.textContent = "Sending…";
+
+    const { error } = await supabase.from("print_requests").insert({
+      name: String(data.get("name")).trim(),
+      notes: String(data.get("notes") ?? "").trim(),
+      photos: [...selected.values()]
+    });
+
+    submitBtn.disabled = false;
+
+    if (error) {
+      statusEl.textContent = "Something went wrong, please try again.";
+      return;
+    }
+
+    statusEl.textContent =
+      "Thanks! I’ll be in touch. You can follow along under My orders.";
+
+    selected.clear();
+
+    thumbs.forEach((b) => b.setAttribute("aria-pressed", "false"));
+
+    updateCount();
+
+    (form.elements.namedItem("notes") as HTMLTextAreaElement).value = "";
+  });
+</script>

@@ -1,0 +1,143 @@
+
+---
+import WindowPrompt from "../components/WindowPrompt.astro";
+
+const printsUrl = import.meta.env.BASE_URL.replace(/\/$/, "") + "/prints";
+---
+
+<section id="account" class="snap-section">
+  <div class="intro">
+    <div class="mainText">
+      <h1>Account.</h1>
+      <p>Check on your print requests and messages.</p>
+    </div>
+  </div>
+
+  <button id="reopen-windows" type="button" class="shop-btn shop-fixed-btn">
+    Reopen window
+  </button>
+
+  <div class="shop-windows">
+    <div class="shop-window" style="--prompt-top: 8vh; --prompt-left: 20vw;">
+      <WindowPrompt title="My orders" startTop={8} startLeft={20}>
+        <div class="shop-panel shop-wide">
+          <div id="acct-signedout" hidden>
+            <p>Sign in with Google to see your orders and messages.</p>
+            <button id="acct-signin" type="button" class="shop-btn">
+              Sign in with Google
+            </button>
+          </div>
+
+          <div id="acct-dash" hidden>
+            <p id="acct-who"></p>
+            <p>
+              <a href={printsUrl}>Request a print</a> |
+              <button id="acct-signout" type="button" class="shop-link">
+                Sign out
+              </button>
+            </p>
+            <div id="acct-list">Loading…</div>
+          </div>
+        </div>
+      </WindowPrompt>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { supabase } from "../lib/supabase";
+  import {
+    esc,
+    photoHtml,
+    threadHtml,
+    bindReplies,
+    loadMessages,
+    STATUS_LABEL
+  } from "../lib/render";
+  import type { Photo } from "../lib/render";
+
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const container = document.querySelector<HTMLElement>(".shop-window")!;
+  const prompt = container.querySelector<HTMLElement>(".prompt");
+
+  function openWindow() {
+    container.style.display = "block";
+    if (prompt) prompt.style.display = "block";
+  }
+
+  container.querySelector(".prompt-close")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (prompt) prompt.style.display = "none";
+    container.style.display = "none";
+  });
+
+  $("reopen-windows").addEventListener("click", openWindow);
+  openWindow();
+
+  async function load(userId: string) {
+    const { data, error } = await supabase
+      .from("print_requests")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      $("acct-list").textContent = error.message;
+      return;
+    }
+
+    const requests = data ?? [];
+    const threads = await loadMessages(requests.map((r) => r.id));
+
+    $("acct-list").innerHTML =
+      requests
+        .map(
+          (r) => `
+      <article class="shop-card ${esc(r.status)}">
+        <div class="shop-row">
+          <strong>${esc(new Date(r.created_at).toLocaleDateString())}</strong>
+          <span class="shop-badge ${esc(r.status)}">${esc(STATUS_LABEL[r.status] ?? r.status)}</span>
+        </div>
+        ${r.notes ? `<p>${esc(r.notes)}</p>` : ""}
+        <div class="shop-photos">${(r.photos as Photo[]).map(photoHtml).join("")}</div>
+        ${threadHtml(r.id, threads[r.id] ?? [], "customer")}
+      </article>`
+        )
+        .join("") || "<p>You haven’t requested any prints yet.</p>";
+
+    bindReplies($("acct-list"), "customer", () => load(userId));
+  }
+
+  async function init() {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    $("acct-signedout").hidden = !!session;
+    $("acct-dash").hidden = !session;
+
+    if (session) {
+      $("acct-who").textContent = `Signed in as ${session.user.email}`;
+      await load(session.user.id);
+    }
+  }
+
+  $("acct-signin").addEventListener("click", () =>
+    supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + location.pathname },
+    })
+  );
+
+  $("acct-signout").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    await init();
+  });
+
+  supabase.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT") init();
+  });
+
+  init();
+</script>

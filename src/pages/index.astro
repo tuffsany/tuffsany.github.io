@@ -1,7 +1,12 @@
 ---
+// src/pages/index.astro
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import AboutSection from "../pages/about.astro";
+import GallerySection from "../pages/gallery.astro";
+import PrintsSection from "../pages/prints.astro";
+import AccountSection from "../pages/account.astro";
 import "../styles/BaseStyle.css";
 ---
 
@@ -9,12 +14,17 @@ import "../styles/BaseStyle.css";
   <div id="page">
     <Header />
 
-
     <div id="content">
-      <div class="mainText">
-        <h1>I am a <span class="auto-type"></span></h1>
-        <p>Welcome to my website!!!</p>
-      </div>
+      <section id="home" class="snap-section">
+        <div class="mainText">
+          <h1>I am a <span class="auto-type"></span></h1>
+          <p>Welcome to my website!!!</p>
+        </div>
+      </section>
+
+      <AboutSection />
+      <GallerySection />
+
     </div>
 
     <Footer />
@@ -22,13 +32,48 @@ import "../styles/BaseStyle.css";
 
   <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      new (window as any).Typed(".auto-type", {
-        strings: ["designer.", "photographer.", "developer.", "creator."],
-        typeSpeed: 50,
-        backSpeed: 25,
-        loop: true
-      });
+    new Typed(".auto-type", {
+      strings: ["designer.", "photographer.", "developer.", "creator."],
+      typeSpeed: 50,
+      backSpeed: 25,
+      loop: true
     });
+  </script>
+
+  <script>
+    // Track which section is on screen. Windows and folders belong to one section,
+    // so CSS only shows them while that section is in view.
+    document.body.dataset.active = "home";
+
+    const sections = document.querySelectorAll(".snap-section");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            document.body.dataset.active = entry.target.id;
+          }
+        });
+      },
+      {
+        rootMargin: "-45% 0px -45% 0px",
+        threshold: 0
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    document.querySelectorAll(".snap-section").forEach((s) => observer.observe(s));
+
+    // After Google sign-in the browser reloads at the top, so jump back to where they were.
+    try {
+      const target = sessionStorage.getItem("return-section");
+      if (target) {
+        sessionStorage.removeItem("return-section");
+        document
+          .getElementById(target)
+          ?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+      }
+    } catch {}
   </script>
 </BaseLayout>

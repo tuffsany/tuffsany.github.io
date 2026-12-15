@@ -25,6 +25,7 @@ const extraUrls = [...alwaysPreload, ...preload];
 
 <noscript><style>#loading-screen { display: none !important; }</style></noscript>
 
+
 <script define:vars={{ extraUrls }}>
   const screen = document.getElementById("loading-screen");
   const fill = document.getElementById("loading-fill");
@@ -43,37 +44,46 @@ const extraUrls = [...alwaysPreload, ...preload];
   function finish() {
     if (finished) return;
     finished = true;
+
     fill.style.width = "100%";
     text.textContent = "100%";
     screen.classList.add("loading-done");
-    screen.addEventListener("transitionend", () => screen.remove(), { once: true });
+
+    setTimeout(() => {
+      screen.remove();
+    }, 500);
   }
 
   function start() {
-    // The overlay sits at the top of <body>, so wait until the rest of the
-    // page has been parsed before collecting its <img> tags.
     const pageImages = Array.from(document.images)
-      .map((img) => img.getAttribute("src") && img.src)
-      .filter((src) => src && !src.startsWith("data:"));
+      .map(img => img.getAttribute("src") && img.src)
+      .filter(src => src && !src.startsWith("data:"));
 
     urls = [...new Set([...extraUrls, ...pageImages])];
 
-    urls.forEach((src) => {
+    if (!urls.length) {
+      finish();
+      return;
+    }
+
+    urls.forEach(src => {
       const img = new Image();
+
       img.onload = img.onerror = () => {
         done++;
         update();
+
         if (done >= urls.length) finish();
       };
+
       img.src = src;
     });
 
     update();
-    if (!urls.length) finish();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start);
+    document.addEventListener("DOMContentLoaded", start, { once: true });
   } else {
     start();
   }

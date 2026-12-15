@@ -136,3 +136,293 @@ footer small {
     grid-template-columns: 1fr;
   }
 }
+
+[hidden] {
+  display: none !important;
+}
+
+/* Windows (same pattern as the gallery page) */
+.shop-windows {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+}
+
+.shop-window {
+  display: none;
+  pointer-events: none;
+}
+
+.shop-window .prompt {
+  pointer-events: auto;
+}
+
+/* Text panels. Body text is white, so panels set their own dark text. */
+.shop-panel {
+  padding: 10px;
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+  color: #000;
+}
+
+.shop-panel h1 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.shop-panel h3,
+.shop-panel h4 {
+  margin-bottom: 4px;
+}
+
+.shop-panel p {
+  margin-bottom: 8px;
+}
+
+.shop-panel a,
+.shop-link {
+  color: #000;
+  text-decoration: underline;
+}
+
+.shop-narrow {
+  width: 280px;
+}
+
+.shop-wide {
+  width: min(520px, 80vw);
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.shop-solid {
+  max-width: 720px;
+  margin: 20px auto;
+  background: #f1f2f2;
+}
+
+/* Controls */
+.shop-btn {
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+  padding: 5px 12px;
+  cursor: pointer;
+  color: #000;
+}
+
+.shop-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.shop-link {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shop-fixed-btn {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+}
+
+.shop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.shop-actions {
+  justify-content: flex-start;
+}
+
+.shop-form {
+  display: grid;
+  gap: 8px;
+}
+
+.shop-form label {
+  display: grid;
+  gap: 3px;
+}
+
+.shop-form input,
+.shop-form textarea,
+.reply textarea {
+  font: inherit;
+  padding: 4px;
+  width: 100%;
+  color: #000;
+  background: #fff;
+}
+
+/* Photo picker */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  gap: 10px;
+  padding: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.shop-thumb {
+  width: 120px;
+  height: 115px;
+  padding: 3px;
+  border: none;
+  background: #f1f2f2;
+  cursor: pointer;
+  text-align: left;
+}
+
+.shop-thumb:hover {
+  background: #e3e3e3;
+}
+
+.shop-thumb[aria-pressed="true"] {
+  background: #cfe0ff;
+  outline: 2px solid #2563eb;
+}
+
+.shop-thumb img {
+  display: block;
+  width: 114px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.shop-thumb-title {
+  display: block;
+  margin: 5px 2px 2px;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #333;
+}
+
+/* Order cards (account and admin) */
+.shop-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.shop-card.complete {
+  opacity: 0.65;
+}
+
+.shop-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #dbeafe;
+  font-size: 11px;
+}
+
+.shop-badge.in_progress {
+  background: #fef3c7;
+}
+
+.shop-badge.complete {
+  background: #dcfce7;
+}
+
+.shop-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.shop-photos img {
+  display: block;
+  object-fit: cover;
+}
+
+/* Messages */
+.thread {
+  border-top: 1px solid #ddd;
+  padding-top: 6px;
+}
+
+.msg {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  background: #f1f2f2;
+  border-left: 3px solid #999;
+}
+
+.msg.admin {
+  border-left-color: #2563eb;
+}
+
+.msg small {
+  color: #555;
+}
+
+.msg p {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+}
+
+.thread .empty {
+  color: #555;
+}
+
+.reply {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.reply button {
+  justify-self: start;
+}
+
+@media (max-width: 768px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, 120px);
+  }
+
+  .shop-narrow {
+    width: 240px;
+  }
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.snap-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+}
+
+.gallery-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: #fff;
+  color: #6ab7f6;
+  box-shadow: 2px 2px 4px #000;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.gallery-link:hover {
+  transform: translateY(-3px);
+}

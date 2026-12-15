@@ -1,0 +1,139 @@
+---
+// src/pages/admin.astro
+// Static shell only. All data loading happens client-side after Google sign-in.
+import "../styles/BaseStyle.css";
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin</title>
+  </head>
+  <body>
+    <main class="shop-panel shop-solid">
+      <h1>Print requests</h1>
+
+      <div id="login" hidden>
+        <button id="google" type="button" class="shop-btn">Sign in with Google</button>
+        <p id="denied" hidden>That account isn’t authorized.</p>
+      </div>
+
+      <div id="dash" hidden>
+        <div class="shop-row">
+          <label><input type="checkbox" id="showDone" /> Show completed</label>
+          <button id="logout" type="button" class="shop-btn">Sign out</button>
+        </div>
+        <div id="list">Loading…</div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<script>
+  import { supabase } from '../lib/supabase';
+  import { esc, photoHtml, threadHtml, bindReplies, loadMessages, STATUS_LABEL } from '../lib/render';
+  import type { Photo } from '../lib/render';
+
+  // Convenience only. The real protection is is_admin() in the database.
+  const ADMIN_EMAIL = 'tiffadoohoops@gmail.com';
+
+  const $ = (id: string) => document.getElementById(id)!;
+
+  function actionsFor(r: { id: string; status: string }) {
+    const btn = (status: string, label: string) =>
+      `<button type="button" class="shop-btn" data-id="${esc(r.id)}" data-status="${status}">${label}</button>`;
+    if (r.status === 'new') return btn('in_progress', 'Start working') + btn('complete', 'Mark complete');
+    if (r.status === 'in_progress') return btn('complete', 'Mark complete');
+    return btn('new', 'Reopen');
+  }
+
+  async function load() {
+    const showDone = ($('showDone') as HTMLInputElement).checked;
+
+    let query = supabase
+      .from('print_requests')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (!showDone) query = query.neq('status', 'complete');
+
+    const { data, error } = await query;
+    if (error) {
+      $('list').textContent = error.message;
+      return;
+    }
+
+    const requests = data ?? [];
+    const threads = await loadMessages(requests.map((r) => r.id));
+
+    $('list').innerHTML =
+      requests
+        .map(
+          (r) => `
+      <article class="shop-card ${esc(r.status)}">
+        <h3>${esc(r.name)} · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a></h3>
+        <small>${esc(new Date(r.created_at).toLocaleString())} · <strong>${esc(STATUS_LABEL[r.status] ?? r.status)}</strong></small>
+        <p>${esc(r.notes)}</p>
+        <div class="shop-photos">${(r.photos as Photo[]).map(photoHtml).join('')}</div>
+        <div class="shop-row shop-actions">${actionsFor(r)}</div>
+        ${threadHtml(r.id, threads[r.id] ?? [], 'admin')}
+      </article>`
+        )
+        .join('') || '<p>Nothing here.</p>';
+
+    $('list')
+      .querySelectorAll<HTMLButtonElement>('button[data-status]')
+      .forEach((btn) =>
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const { error } = await supabase
+            .from('print_requests')
+            .update({ status: btn.dataset.status })
+            .eq('id', btn.dataset.id!);
+          if (error) alert(error.message);
+          load();
+        })
+      );
+
+    bindReplies($('list'), 'admin', load);
+  }
+
+  async function init() {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    // Signed in with the wrong Google account: sign out and show a message.
+    if (session && session.user.email !== ADMIN_EMAIL) {
+      await supabase.auth.signOut();
+      $('denied').hidden = false;
+      $('login').hidden = false;
+      $('dash').hidden = true;
+      return;
+    }
+
+    $('login').hidden = !!session;
+    $('dash').hidden = !session;
+    if (session) load();
+  }
+
+  $('google').addEventListener('click', () =>
+    supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: location.origin + location.pathname },
+    })
+  );
+
+  $('logout').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    init();
+  });
+
+  $('showDone').addEventListener('change', load);
+
+  supabase.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') init();
+  });
+
+  init();
+</script>

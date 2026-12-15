@@ -1,10 +1,7 @@
+
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
 import Folder from "../components/Folder.astro";
-import Footer from "../components/Footer.astro";
 import WindowPrompt from "../components/WindowPrompt.astro";
-import "../styles/BaseStyle.css";
 
 const groups = {
   team24: [
@@ -15,7 +12,7 @@ const groups = {
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482934/robotics24-4_q8nwve.jpg", alt: "Team 24124, Provincial Championships 2025" },
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482935/robotics24-6_xpkgzb.jpg", alt: "Team 24124, Fish Bowl" },
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482935/robotics24-5_dqv8ja.jpg", alt: "Team 24124, Fish Bowl" },
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482933/robotics24-1_wqmh0s.jpg", alt: "Team 24124, NTHS Scrimmage" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482933/robotics24-1_wqmh0s.jpg", alt: "Team 24124, NTHS Scrimmage" }
   ],
 
   team30: [
@@ -33,51 +30,45 @@ const groups = {
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482931/robotics-7_vdwbgl.jpg", alt: "Team 27015, Provincial Championships" },
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482931/robotics-8_k3xmab.jpg", alt: "Team 5009, NTHS Scrimmage" },
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482932/robotics-9_nnxsky.jpg", alt: "Team 7277, NTHS Scrimmage" },
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482932/robotics-10_v6sw9w.jpg", alt: "Team 21595, Provincial Championships" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1776482932/robotics-10_v6sw9w.jpg", alt: "Team 21595, Provincial Championships" }
   ],
 
   cars: [
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146879/IMG_8998-2_tjrphm.jpg", alt: "Porsche 911 Carrera S" },
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146878/IMG_7321_vayrte.jpg", alt: "Wam Speed" },
     { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146853/IMG_9690_iuhbws.jpg", alt: "Tifosi" },
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146853/IMG_9747_shdnrc.jpg", alt: "Ferrari F40"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146875/IMG_8986_zoynza.jpg", alt: "Red Bull Cooper"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146874/IMG_9040_jokvnl.jpg", alt: "Red Bull Cooper 2"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146854/IMG_9046_q44eti.jpg", alt: "Nissan GT-R R33"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146877/IMG_7326_bee3ct.jpg", alt: "Honda CRX Si"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789591011/IMG_9521_tsny5r.jpg", alt: "Koeniggsigg Jesko Attack"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789591012/IMG_9714_o9ppvi.jpg", alt: "Jesko Detail"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385638/IMG_9563_nynbj5.jpg", alt: "Audi R8"}
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146853/IMG_9747_shdnrc.png", alt: "Ferrari F40" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146875/IMG_8986_zoynza.jpg", alt: "Red Bull Cooper" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146874/IMG_9040_jokvnl.jpg", alt: "Red Bull Cooper 2" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146854/IMG_9046_q44eti.jpg", alt: "Nissan GT-R R33" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789146877/IMG_7326_bee3ct.jpg", alt: "Honda CRX Si" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789591011/IMG_9521_tsny5r.jpg", alt: "Koenigsegg Jesko Attack" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1789591012/IMG_9714_o9ppvi.jpg", alt: "Jesko Detail" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385638/IMG_9563_nynbj5.jpg", alt: "Audi R8" }
   ],
 
   north_star: [
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385804/Artboard_2_14_svif19.png", alt: "2025 Jersey Designs"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_15_wku421.png", alt: "General Identity"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_16_ofg2tm.png", alt: "Pit Infographics"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_17_vp3piz.png", alt: "Team Brochure"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_20_cdcdse.png", alt: "Social Media Identity"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_18_hjscgo.png", alt: "Engineering Portfolio"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_22_iuv6lv.png", alt: "Information Posts"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_21_h0jb98.png", alt: "Team Event Posts"},
-    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385807/Artboard_2_23_qnprzj.png", alt: "Team Event Posts 2"}
-
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385804/Artboard_2_14_svif19.png", alt: "2025 Jersey Designs" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_15_wku421.png", alt: "General Identity" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_16_ofg2tm.png", alt: "Pit Infographics" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_17_vp3piz.png", alt: "Team Brochure" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_20_cdcdse.png", alt: "Social Media Identity" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_18_hjscgo.png", alt: "Engineering Portfolio" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_22_iuv6lv.png", alt: "Information Posts" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385805/Artboard_2_21_h0jb98.png", alt: "Team Event Posts" },
+    { src: "https://res.cloudinary.com/dp61tlrci/image/upload/v1790385807/Artboard_2_23_qnprzj.png", alt: "Team Event Posts 2" }
   ]
 };
 
-// Ask Cloudinary for resized, auto-compressed versions instead of the originals.
-// f_auto picks WebP/AVIF when the browser supports it; q_auto picks the quality level.
 const cloudinary = (src: string, transform: string) =>
   src.replace("/image/upload/", `/image/upload/${transform}/`);
 
 for (const items of Object.values(groups)) {
-  for (const item of items as { src: string; thumb?: string; full?: string }[]) {
+  for (const item of items) {
     item.thumb = cloudinary(item.src, "c_fill,w_228,h_160,g_auto,f_auto,q_auto");
     item.full = cloudinary(item.src, "c_limit,w_1920,h_1920,f_auto,q_auto");
   }
 }
-
-// Thumbnails are tiny (~6 KB each), so the loading screen fetches all of them up front.
-const thumbnails = Object.values(groups).flat().map((item: any) => item.thumb);
 
 const folderData = {
   team24: {
@@ -86,29 +77,25 @@ const folderData = {
     top: 15,
     left: 25
   },
-
   team30: {
     title: "Team 30645",
     items: groups.team30,
     top: 25,
     left: 35
   },
-
   robotics: {
     title: "Robotics Events",
     items: groups.robotics,
     top: 30,
     left: 40
   },
-
   cars: {
     title: "Cars",
     items: groups.cars,
     top: 10,
     left: 45
   },
-
-  north_star:{
+  north_star: {
     title: "North Star",
     items: groups.north_star,
     top: 11,
@@ -117,107 +104,67 @@ const folderData = {
 };
 ---
 
-<BaseLayout title="The Gallery ꒰১ ໒꒱" preload={thumbnails}>
-  <div id="page">
-    <Header />
-    <div id="content">
-      <section class="intro">
-        <Folder
-          title="Team 24124"
-          fullGroupItems={groups.team24}
-          group="team24"
-          startTop={10}
-          startLeft={5}
-        />
+<section id="gallery" class="snap-section">
+  <div class="intro">
+    <Folder title="Team 24124" fullGroupItems={groups.team24} group="team24" startTop={10} startLeft={5} />
+    <Folder title="Team 30645" fullGroupItems={groups.team30} group="team30" startTop={23} startLeft={6} />
+    <Folder title="Robotics Events" fullGroupItems={groups.robotics} group="robotics" startTop={27} startLeft={14} />
+    <Folder title="Cars" fullGroupItems={groups.cars} group="cars" startTop={16} startLeft={67} />
+    <Folder title="North Star" fullGroupItems={groups.north_star} group="north_star" startTop={19} startLeft={80} />
 
-        <Folder
-          title="Team 30645"
-          fullGroupItems={groups.team30}
-          group="team30"
-          startTop={23}
-          startLeft={6}
-        />
+    <div class="mainText">
+      <h1>The Gallery.</h1>
+      <p>Photos and Graphic Design.</p>
 
-        <Folder
-          title="Robotics Events"
-          fullGroupItems={groups.robotics}
-          group="robotics"
-          startTop={27}
-          startLeft={14}
-        />
-
-        <Folder
-          title="Cars"
-          fullGroupItems={groups.cars}
-          group="cars"
-          startTop={16}
-          startLeft={67}
-        />
-
-        <Folder
-          title="North Star"
-          fullGroupItems={groups.north_star}
-          group="north_star"
-          startTop={19}
-          startLeft={80}
-        />
-
-        <div class="mainText">
-          <h1>The Gallery.</h1>
-          <p>Photos and Graphic Design.</p>
-        </div>
-
-      </section>
-
-      <div id="gallery-prompt-containers">
-
-        {
-          Object.entries(folderData).map(([group, data]) => (
-            <div
-              class="gallery-prompt-container"
-              data-group={group}
-              style={`--prompt-top: ${data.top}vh; --prompt-left: ${data.left}vw;`}
-            >
-              <WindowPrompt
-                title={data.title}
-                startTop={data.top}
-                startLeft={data.left}
-              >
-                <div class="gallery-prompt-body"></div>
-              </WindowPrompt>
-            </div>
-          ))
-        }
-      </div>
-
-      <div id="image-viewer">
-        <button id="viewer-close" type="button" aria-label="Close image viewer">
-          ×
-        </button>
-
-        <button id="viewer-prev" type="button" aria-label="Previous image">
-          ‹
-        </button>
-
-        <div id="viewer-content">
-          <img id="viewer-image" src="" alt="" />
-        </div>
-
-        <button
-          id="viewer-next"
-          type="button"
-          aria-label="Next image"
-        >
-          ›
-        </button>
-      </div>
+      <a
+        href="https://adoohoopstiff.pixieset.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gallery-link"
+      >
+        Client Work
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+      </a>
     </div>
-    <Footer />
   </div>
-</BaseLayout>
+
+  <div id="gallery-prompt-containers">
+    {
+      Object.entries(folderData).map(([group, data]) => (
+        <div
+          class="gallery-prompt-container"
+          data-group={group}
+          style={`--prompt-top: ${data.top}vh; --prompt-left: ${data.left}vw;`}
+        >
+          <WindowPrompt
+            title={data.title}
+            startTop={data.top}
+            startLeft={data.left}
+          >
+            <div class="gallery-prompt-body"></div>
+          </WindowPrompt>
+        </div>
+      ))
+    }
+  </div>
+
+  <div id="image-viewer">
+    <button id="viewer-close" type="button" aria-label="Close image viewer">×</button>
+    <button id="viewer-prev" type="button" aria-label="Previous image">‹</button>
+
+    <div id="viewer-content">
+      <img id="viewer-image" src="" alt="" />
+    </div>
+
+    <button id="viewer-next" type="button" aria-label="Next image">›</button>
+  </div>
+</section>
 
 <script define:vars={{ folderData }}>
-
   const viewer = document.querySelector("#image-viewer");
   const viewerImage = document.querySelector("#viewer-image");
   const viewerClose = document.querySelector("#viewer-close");
@@ -233,9 +180,7 @@ const folderData = {
   }
 
   document.querySelectorAll(".folder-wrapper").forEach((folder) => {
-
-    folder.addEventListener("click", (event) => {
-
+    folder.addEventListener("click", () => {
       if (folder.dataset.dragging === "true") {
         folder.dataset.dragging = "false";
         return;
@@ -257,10 +202,7 @@ const folderData = {
 
       if (!prompt || !galleryBody) return;
 
-      // Do nothing if window is already open
-      if (container.style.display === "block") {
-        return;
-      }
+      if (container.style.display === "block") return;
 
       galleryBody.innerHTML = "";
 
@@ -268,13 +210,9 @@ const folderData = {
         const thumbnail = document.createElement("button");
         thumbnail.type = "button";
         thumbnail.className = "gallery-thumbnail";
+        thumbnail.setAttribute("aria-label", `Open ${item.alt}`);
 
-        thumbnail.setAttribute(
-          "aria-label",
-          `Open ${item.alt}`
-        );
         const image = document.createElement("img");
-
         image.src = item.thumb;
         image.alt = item.alt;
         image.width = 114;
@@ -282,37 +220,27 @@ const folderData = {
         image.decoding = "async";
 
         const title = document.createElement("span");
-
         title.className = "gallery-thumbnail-title";
         title.textContent = item.alt;
 
         thumbnail.appendChild(image);
         thumbnail.appendChild(title);
-
         galleryBody.appendChild(thumbnail);
 
         thumbnail.addEventListener("click", (event) => {
-
           event.stopPropagation();
-
           currentImages = data.items;
           currentIndex = index;
-
           openViewer();
-
         });
-
       });
 
       prompt.style.display = "block";
       container.style.display = "block";
-
     });
-
   });
 
   document.querySelectorAll(".gallery-prompt-container").forEach((container) => {
-
     const prompt = container.querySelector(".prompt");
     const closeButton = container.querySelector(".prompt-close");
 
@@ -332,85 +260,83 @@ const folderData = {
 
     viewerImage.src = item.full;
     viewerImage.alt = item.alt;
-
     viewer.style.display = "flex";
 
-    // Load the next and previous images now so arrow-key navigation is instant.
     const n = currentImages.length;
     preload(currentImages[(currentIndex + 1) % n].full);
     preload(currentImages[(currentIndex - 1 + n) % n].full);
   }
 
-
   function closeViewer() {
     viewer.style.display = "none";
-
     viewerImage.src = "";
     viewerImage.alt = "";
   }
 
-
   function showPrevious() {
     if (!currentImages.length) return;
 
-    currentIndex =
-      (currentIndex - 1 + currentImages.length) %
-      currentImages.length;
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
     openViewer();
   }
-
 
   function showNext() {
     if (!currentImages.length) return;
 
-    currentIndex =
-      (currentIndex + 1) % currentImages.length;
+    currentIndex = (currentIndex + 1) % currentImages.length;
     openViewer();
   }
-
 
   viewerClose.addEventListener("click", (event) => {
     event.stopPropagation();
     closeViewer();
   });
 
-
   viewerPrev.addEventListener("click", (event) => {
     event.stopPropagation();
     showPrevious();
   });
-
 
   viewerNext.addEventListener("click", (event) => {
     event.stopPropagation();
     showNext();
   });
 
-
   viewer.addEventListener("click", (event) => {
-    if (event.target === viewer) {
-      closeViewer();
-    }
+    if (event.target === viewer) closeViewer();
   });
-
 
   document.addEventListener("keydown", (event) => {
     if (viewer.style.display !== "flex") return;
-    if (event.key === "Escape") {
-      closeViewer();
-    }
-    if (event.key === "ArrowLeft") {
-      showPrevious();
-    }
-    if (event.key === "ArrowRight") {
-      showNext();
-    }
 
+    if (event.key === "Escape") closeViewer();
+    if (event.key === "ArrowLeft") showPrevious();
+    if (event.key === "ArrowRight") showNext();
   });
-
 </script>
 
 <style is:global>
+  .gallery-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: #dcdcdc;
+    color: #333;
+    border: 1px solid #888;
+    border-radius: 3px;
+    font-family: Tahoma, sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    box-shadow: 2px 2px 3px #000;
+    transition: transform 0.2s ease;
+  }
+
+  .gallery-link:hover {
+    transform: translateY(-2px);
+  }
+
   #gallery-prompt-containers {
     position: fixed;
     inset: 0;
@@ -429,51 +355,42 @@ const folderData = {
 
   .gallery-prompt-body {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, 120px);
     gap: 10px;
     padding: 10px;
     max-height: 60vh;
     overflow-y: auto;
   }
 
-  .gallery-prompt-body {
-  display: grid;
-  grid-template-columns: repeat(4, 120px);
-  gap: 10px;
-  padding: 10px;
-  max-height: 60vh;
-  overflow-y: auto;
-}
+  .gallery-thumbnail {
+    width: 120px;
+    height: 115px;
+    padding: 3px;
+    border: none;
+    background: #f1f2f2;
+    cursor: pointer;
+    text-align: left;
+  }
 
-.gallery-thumbnail {
-  width: 120px;
-  height: 115px;
-  padding: 3px;
-  border: none;
-  background: #f1f2f2;
-  cursor: pointer;
-  text-align: left;
-}
+  .gallery-thumbnail:hover {
+    background: #e3e3e3;
+  }
 
-.gallery-thumbnail:hover {
-  background: #e3e3e3;
-}
+  .gallery-thumbnail img {
+    display: block;
+    width: 114px;
+    height: 80px;
+    object-fit: cover;
+  }
 
-.gallery-thumbnail img {
-  display: block;
-  width: 114px;
-  height: 80px;
-  object-fit: cover;
-}
-
-.gallery-thumbnail-title {
-  display: block;
-  margin: 5px 2px 2px;
-  font-family: Tahoma, sans-serif;
-  font-size: 11px;
-  line-height: 1.2;
-  color: #333;
-}
+  .gallery-thumbnail-title {
+    display: block;
+    margin: 5px 2px 2px;
+    font-family: Tahoma, sans-serif;
+    font-size: 11px;
+    line-height: 1.2;
+    color: #333;
+  }
 
   #image-viewer {
     display: none;
@@ -542,13 +459,12 @@ const folderData = {
 
   @media (max-width: 768px) {
     .gallery-prompt-body {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, 120px);
     }
 
     #viewer-image {
       max-width: 90vw;
       max-height: 80vh;
     }
-}
-
+  }
 </style>

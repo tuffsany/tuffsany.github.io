@@ -1,59 +1,58 @@
+
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
 import WindowPrompt from "../components/WindowPrompt.astro";
 ---
 
-<BaseLayout title="About Me ꒰১ ໒꒱">
-  <div id="page">
-    <Header />
-    
-    <div class="mainText">
-      <h1>About Me.</h1>
-      <p>Get to know me a little better :)</p>
-    </div>
-    
-    <WindowPrompt startTop={15} startLeft={5} title="Draaag Me!">
-      <div class="link-grid">
-        <a href="mailto:totallynottiff@gmail.com">୨ৎ Email</a>
-        <a href="https://vsco.co/tuffsany/gallery">୨ৎ VSCO</a>
-        <a href="https://www.instagram.com/adoohoops.tiff/">୨ৎ Instagram</a>
-        <a href="https://www.instagram.com/tiffminrobotics/">୨ৎ Robotics Instagram</a>
-        <a href="https://github.com/tuffsany">୨ৎ Github</a>
-        <a href="https://discord.com/users/626525045358854158">୨ৎ Discord</a>
-        <p><i>hint: you can close this window with the red button.</i></p>
-      </div>
-    </WindowPrompt>
-
-    <WindowPrompt startTop={55} startLeft={8} title="Current Obsessions">
-      <iframe
-        style="border-radius:12px; display:block;"
-        src="https://open.spotify.com/embed/playlist/2I5ATI31mh6vJuhyspnOC3"
-        width="100%"
-        height="352"
-        frameBorder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-      ></iframe>
-    </WindowPrompt>
-
-    <WindowPrompt startTop={20} startLeft={58} title="About Me">
-      <div class="prompt-body has-image">
-        <p>Hi. My name is Tiff.</p>
-        <br>
-        <p>i'm an avid photographer and designer.</p>
-        <br>
-        <p>im well versed in the Adobe creative suite.</p>
-        <br>
-        <p>currently pursuing a degree in Computer Science</p>
-        <br>
-        <p>Welcome to my internet lair.</p>
-        <br>
-        <img src="/images/about.webp" class="prompt-image" width="800" height="800" alt="" draggable="false"/>
-      </div>
-    </WindowPrompt>
-    
+<section id="about" class="snap-section">
+  <div class="mainText">
+    <h1>About Me.</h1>
+    <p>Get to know me a little better :)</p>
   </div>
-  <Footer />
-</BaseLayout>
+
+  <WindowPrompt startTop={15} startLeft={5} title="Draaag Me!">
+    <div class="link-grid">
+      <a href="mailto:totallynottiff@gmail.com">୨ৎ Email</a>
+      <a href="https://vsco.co/tuffsany/gallery">୨ৎ VSCO</a>
+      <a href="https://www.instagram.com/adoohoops.tiff/">୨ৎ Instagram</a>
+      <a href="https://www.instagram.com/tiffminrobotics/">୨ৎ Robotics Instagram</a>
+      <a href="https://github.com/tuffsany">୨ৎ Github</a>
+      <a href="https://discord.com/users/626525045358854158">୨ৎ Discord</a>
+      <p><i>hint: you can close this window with the red button.</i></p>
+    </div>
+  </WindowPrompt>
+
+  <WindowPrompt startTop={45} startLeft={8} title="Current Obsessions">
+    <iframe
+      style="border-radius:12px; display:block;"
+      src="https://open.spotify.com/embed/playlist/2I5ATI31mh6vJuhyspnOC3"
+      width="100%"
+      height="352"
+      frameBorder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+    ></iframe>
+  </WindowPrompt>
+
+  <WindowPrompt startTop={20} startLeft={58} title="About Me">
+    <div class="prompt-body has-image">
+      <p>Hi. My name is Tiff.</p>
+      <br />
+      <p>i'm an avid photographer and designer.</p>
+      <br />
+      <p>im well versed in the Adobe creative suite.</p>
+      <br />
+      <p>currently pursuing a degree in Computer Science</p>
+      <br />
+      <p>Welcome to my internet lair.</p>
+      <br />
+      <img
+        src="/images/about.webp"
+        class="prompt-image"
+        width="800"
+        height="800"
+        alt=""
+        draggable="false"
+      />
+    </div>
+  </WindowPrompt>
+</section>
